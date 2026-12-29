@@ -5,16 +5,20 @@ const UserSchema = new Schema({
   username: {
     type: String,
     required: true,
-    unique: [true, "username already exists"]
+    unique: [true, "username already exists"],
+    trim: true
   },
   email: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
+    trim: true,
+    lowercase: true
   },
   password: {
     type: String,
-    required: true
+    required: true,
+    select: false
   }
 }, {
   timestamps: true
