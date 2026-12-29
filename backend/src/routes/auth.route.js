@@ -1,19 +1,28 @@
 const express = require('express');
+const { rateLimit } = require('express-rate-limit');
 const authController = require('../controllers/auth.controller.js');
+
 const authRouter = express.Router();
+
+// Max 10 login attempts per IP every 15 minutes
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  message: { message: 'Too many login attempts. Try again later.' },
+});
 
 /**
  * @route POST /api/auth/register
  * @desc Register a new user
  * @access Public
  */
-authRouter.post("/register", authController.registerUserController);
+authRouter.post('/register', authController.registerUserController);
 
 /**
  * @route POST /api/auth/login
  * @desc Login an existing user
  * @access Public
  */
-authRouter.post("/login", authController.loginUserController);
+authRouter.post('/login', loginLimiter, authController.loginUserController);
 
-module.exports = authRouter; 
+module.exports = authRouter;
