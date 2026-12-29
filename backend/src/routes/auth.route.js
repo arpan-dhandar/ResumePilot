@@ -14,6 +14,6 @@ authRouter.post("/register", authController.registerUserController);
  * @desc Login an existing user
  * @access Public
  */
-authRouter.post("/api/login", authController.loginUserController);
+authRouter.post("/login", authController.loginUserController);
 
 module.exports = authRouter; 
