@@ -1,26 +1,14 @@
-# ============================
-# 1. Secrets & API Keys (CRITICAL)
-# ============================
+# Secrets
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 *.pem
 *.key
 
-# ============================
-# 2. Dependencies
-# ============================
+# Dependencies
 node_modules/
-/frontend/node_modules/
-/backend/node_modules/
-/client/node_modules/
-/server/node_modules/
 
-# ============================
-# 3. Build Outputs & Caches
-# ============================
+# Build outputs and caches
 dist/
 build/
 .next/
@@ -30,10 +18,7 @@ out/
 coverage/
 *.tsbuildinfo
 
-# ============================
-# 4. Gen AI / RAG / Uploads
-# ============================
-# Local vector databases (Chroma, FAISS, LanceDB, etc.)
+# Local vector databases
 chroma_db/
 vectorstore/
 faiss_index/
@@ -41,20 +26,17 @@ faiss_index/
 *.pkl
 *.bin
 
-# User uploads, PDFs, or temp media before cloud upload
+# Uploads and temp files
 uploads/
 temp/
 tmp/
 data/raw/
 
-# Local model weights (if testing with local models)
-models/
+# Local model weights (the Mongoose models folder is NOT ignored)
 *.gguf
 *.safetensors
 
-# ============================
-# 5. Logs
-# ============================
+# Logs
 logs/
 *.log
 npm-debug.log*
@@ -62,9 +44,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# ============================
-# 6. OS & IDE Files
-# ============================
+# OS and IDE files
 .DS_Store
 Thumbs.db
 desktop.ini
