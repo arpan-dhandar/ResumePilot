@@ -1,5 +1,5 @@
 const express = require('express');
-const authRouter = require('./routes/authRouter');
+const authRouter = require('./routes/auth.route.js');
 
 const app = express();
 
