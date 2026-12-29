@@ -1,14 +1,15 @@
-const express = require("express");
+require('dotenv').config();
+const app = require('./src/app');
+const connectDB = require('./src/config/database');
 
-const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+const startServer = async () => {
+  await connectDB();
 
-app.get("/", (_req, res) => {
-    res.json({ message: "ResumePilot API is running" });
-});
-
-app.listen(PORT, () => {
+  app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
-});
+  });
+};
+
+startServer();
