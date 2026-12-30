@@ -1,6 +1,7 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const authController = require('../controllers/auth.controller.js');
+const authMiddleware = require('../middlewares/auth.middleware.js');
 
 const authRouter = express.Router();
 
@@ -32,5 +33,13 @@ authRouter.post('/login', loginLimiter, authController.loginUserController);
  */
 authRouter.post('/logout', authController.logoutUserController);
  
+
+/**
+ * @route POST /api/auth/get-me
+ * @desc Get the currently logged-in user's information
+ * @access Private
+ */
+authRouter.post('/get-me', authMiddleware.authUser, authController.getMeController);
+   
 
 module.exports = authRouter;

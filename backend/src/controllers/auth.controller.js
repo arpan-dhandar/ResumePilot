@@ -29,6 +29,7 @@ function sendAuthResponse(res, status, message, user) {
 
 /**
  * @route POST /api/auth/register
+ * @description Register a new user
  * @access Public
  */
 async function registerUserController(req, res) {
@@ -74,6 +75,7 @@ async function registerUserController(req, res) {
 
 /**
  * @route POST /api/auth/login
+ * @description Login an existing user
  * @access Public
  */
 async function loginUserController(req, res) {
@@ -102,6 +104,7 @@ async function loginUserController(req, res) {
 /**
  * @route POST /api/auth/logout
  * @access Public
+ * @description Logout a user and blacklist the token
  */
 async function logoutUserController(req, res) {
   try {
@@ -120,6 +123,27 @@ async function logoutUserController(req, res) {
   }
 }
 
-module.exports = { registerUserController, loginUserController, logoutUserController };
+
+/**
+ * @route POST /api/auth/get-me
+ * @description Get the currently logged-in user's information
+ * @access Private
+ */
+async function getMeController(req, res){
+
+    const user = await userModel.findById(req.user.id)
+
+    res.status(200).json({
+        message: 'User fetched successfully',
+        user: {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        }
+})
+}
+ 
+
+module.exports = { registerUserController, loginUserController, logoutUserController, getMeController };
 
 
