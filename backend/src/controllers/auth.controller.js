@@ -111,11 +111,7 @@ async function logoutUserController(req, res) {
       await tokenBlacklistModel.create({ token });
     }
 
-    res.clearCookie('token', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-    });
+    res.clearCookie('token');
 
     return res.status(200).json({ message: 'Logged out successfully' });
   } catch (error) {
