@@ -25,4 +25,12 @@ authRouter.post('/register', authController.registerUserController);
  */
 authRouter.post('/login', loginLimiter, authController.loginUserController);
 
+/**
+ * @route POST /api/auth/logout
+ * @desc Logout a user and blacklist the token
+ * @access Public
+ */
+authRouter.post('/logout', authController.logoutUserController);
+ 
+
 module.exports = authRouter;

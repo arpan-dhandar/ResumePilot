@@ -1,6 +1,7 @@
 const userModel = require('../models/user.model');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const tokenBlacklistModel = require('../models/blacklist.model'); // match your filename
 
 const cookieOptions = {
   httpOnly: true,
@@ -98,4 +99,31 @@ async function loginUserController(req, res) {
   }
 }
 
-module.exports = { registerUserController, loginUserController };
+/**
+ * @route POST /api/auth/logout
+ * @access Public
+ */
+async function logoutUserController(req, res) {
+  try {
+    const token = req.cookies?.token;
+
+    if (token) {
+      await tokenBlacklistModel.create({ token });
+    }
+
+    res.clearCookie('token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+    });
+
+    return res.status(200).json({ message: 'Logged out successfully' });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Unable to logout.' });
+  }
+}
+
+module.exports = { registerUserController, loginUserController, logoutUserController };
+
+
