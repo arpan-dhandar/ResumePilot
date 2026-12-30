@@ -1,12 +1,19 @@
 const express = require('express');
 const authRouter = require('./routes/auth.route.js');
+const cookieParser = require('cookie-parser');
+const cors = require('cors');
+
 
 const app = express();
+
+app.use(cors({
+  origin: 'http://localhost:5173', // Replace with your frontend URL
+  credentials: true, // Allow cookies to be sent
+}));
 
 // Middleware
 app.use(express.json());
 
-const cookieParser = require('cookie-parser');
 
 app.use(cookieParser());
 
