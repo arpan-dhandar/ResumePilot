@@ -1,10 +1,10 @@
+import { RouterProvider } from "react-router"
+import { router } from "./app.routes.jsx"
 
-function App() {
+function App(){
+
   return (
-    <main>
-      <h1>ResumePilot</h1>
-    </main>
+    <RouterProvider router={router} />
   )
 }
-
 export default App
