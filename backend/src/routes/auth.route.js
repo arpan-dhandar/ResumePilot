@@ -27,7 +27,7 @@ authRouter.post('/register', authController.registerUserController);
 authRouter.post('/login', loginLimiter, authController.loginUserController);
 
 /**
- * @route POST /api/auth/logout
+ * @route POST /api/auth/logouta
  * @desc Logout a user and blacklist the token
  * @access Public
  */
@@ -39,7 +39,7 @@ authRouter.post('/logout', authController.logoutUserController);
  * @desc Get the currently logged-in user's information
  * @access Private
  */
-authRouter.post('/get-me', authMiddleware.authUser, authController.getMeController);
+authRouter.get('/get-me', authMiddleware.authUser, authController.getMeController);
    
 
 module.exports = authRouter;
