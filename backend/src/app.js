@@ -12,8 +12,8 @@ app.use(cors({
 }))
 
 /* require all the routes here */
-const authRouter = require("./routes/auth.routes")
-const interviewRouter = require("./routes/interview.routes")
+const authRouter = require("./routes/auth.route")
+const interviewRouter = require("./routes/interview.route")
 
 
 /* using all the routes here */
