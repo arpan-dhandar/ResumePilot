@@ -1,11 +1,33 @@
 const { GoogleGenAI } = require("@google/genai")
-const { z } = require("zod")
-const { zodToJsonSchema } = require("zod-to-json-schema")
+const { z } = require("zod/v4")
 const puppeteer = require("puppeteer")
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
 })
+
+// Tried in this order: main model first, then backups
+const MODELS = [ "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite" ]
+
+// Errors where another model may still work
+const FALLBACK_STATUSES = [ 404, 429, 500, 503 ]
+
+async function generateWithFallback(request) {
+    let lastError
+
+    for (const model of MODELS) {
+        try {
+            return await ai.models.generateContent({ ...request, model })
+        } catch (error) {
+            if (!FALLBACK_STATUSES.includes(error.status)) throw error
+
+            console.warn(`${model} failed with status ${error.status}`)
+            lastError = error
+        }
+    }
+
+    throw lastError
+}
 
 
 const interviewReportSchema = z.object({
@@ -16,7 +38,7 @@ const interviewReportSchema = z.object({
         answer: z.string().describe("How to answer this question, what points to cover, what approach to take etc.")
     })).describe("Technical questions that can be asked in the interview along with their intention and how to answer them"),
     behavioralQuestions: z.array(z.object({
-        question: z.string().describe("The technical question can be asked in the interview"),
+        question: z.string().describe("The behavioral question that can be asked in the interview"),
         intention: z.string().describe("The intention of interviewer behind asking this question"),
         answer: z.string().describe("How to answer this question, what points to cover, what approach to take etc.")
     })).describe("Behavioral questions that can be asked in the interview along with their intention and how to answer them"),
@@ -41,17 +63,15 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
                         Job Description: ${jobDescription}
 `
 
-    const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+    const response = await generateWithFallback({
         contents: prompt,
         config: {
             responseMimeType: "application/json",
-            responseSchema: zodToJsonSchema(interviewReportSchema),
+            responseJsonSchema: z.toJSONSchema(interviewReportSchema),
         }
     })
 
-    return JSON.parse(response.text)
-
+    return interviewReportSchema.parse(JSON.parse(response.text))
 
 }
 
@@ -95,17 +115,16 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
                         The resume should not be so lengthy, it should ideally be 1-2 pages long when converted to PDF. Focus on quality rather than quantity and make sure to include all the relevant information that can increase the candidate's chances of getting an interview call for the given job description.
                     `
 
-    const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+    const response = await generateWithFallback({
         contents: prompt,
         config: {
             responseMimeType: "application/json",
-            responseSchema: zodToJsonSchema(resumePdfSchema),
+            responseJsonSchema: z.toJSONSchema(resumePdfSchema),
         }
     })
 
 
-    const jsonContent = JSON.parse(response.text)
+    const jsonContent = resumePdfSchema.parse(JSON.parse(response.text))
 
     const pdfBuffer = await generatePdfFromHtml(jsonContent.html)
 
