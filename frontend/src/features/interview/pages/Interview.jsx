@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate, useParams } from 'react-router'
+import ProfileMenu from '../../auth/components/ProfileMenu'
 
 
 
@@ -82,9 +83,14 @@ const Interview = () => {
         report.matchScore >= 80 ? 'score--high' :
             report.matchScore >= 60 ? 'score--mid' : 'score--low'
 
+    const scoreMessage =
+        report.matchScore >= 80 ? 'Strong match for this role' :
+            report.matchScore >= 60 ? 'Moderate match for this role' : 'Low match for this role'
+
 
     return (
         <div className='interview-page'>
+            <ProfileMenu />
             <div className='interview-layout'>
 
                 {/* ── Left Nav ── */}
@@ -166,10 +172,13 @@ const Interview = () => {
                     <div className='match-score'>
                         <p className='match-score__label'>Match Score</p>
                         <div className={`match-score__ring ${scoreColor}`}>
-                            <span className='match-score__value'>{report.matchScore}</span>
-                            <span className='match-score__pct'>%</span>
+                            {/* Wrapper keeps the number and % on one line */}
+                            <span style={{ whiteSpace: 'nowrap' }}>
+                                <span className='match-score__value'>{report.matchScore}</span>
+                                <span className='match-score__pct'>%</span>
+                            </span>
                         </div>
-                        <p className='match-score__sub'>Strong match for this role</p>
+                        <p className='match-score__sub'>{scoreMessage}</p>
                     </div>
 
                     <div className='sidebar-divider' />

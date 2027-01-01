@@ -477,3 +477,69 @@ $severity-low: #3fb950;
         border-color: rgba($severity-low, 0.25);
     }
 }
+
+// ── Light Theme ───────────────────────────────────────────────────────────────
+:root[data-theme="light"] {
+    body,
+    #root,
+    .interview-page {
+        background-color: #eef0f5;
+        color: #111318;
+    }
+
+    .interview-page {
+        .interview-layout,
+        .roadmap-day::before {
+            background-color: #ffffff;
+        }
+
+        .interview-layout,
+        .content-header,
+        .q-card__body {
+            border-color: #dfe2e8;
+        }
+
+        .interview-divider,
+        .sidebar-divider {
+            background-color: #dfe2e8;
+        }
+
+        .content-header h2,
+        .q-card__question,
+        .roadmap-day__focus,
+        .match-score__value {
+            color: #111318;
+        }
+
+        .interview-nav__label,
+        .interview-nav__item:not(.interview-nav__item--active),
+        .content-header__count,
+        .match-score__label,
+        .match-score__pct,
+        .skill-gaps__label,
+        .q-card__section p,
+        .roadmap-day__tasks li {
+            color: #50576a;
+        }
+
+        .interview-nav__item:not(.interview-nav__item--active):hover {
+            background-color: #f3f4f7;
+            color: #111318;
+        }
+
+        .content-header__count,
+        .q-card {
+            background-color: #f7f8fa;
+            border-color: #dfe2e8;
+        }
+
+        // Darker shades so coloured text stays readable on white
+        .match-score__sub,
+        .skill-tag--low,
+        .q-card__tag--answer { color: #1a7f37; }
+
+        .skill-tag--medium { color: #9a6200; }
+        .skill-tag--high { color: #c42b2b; }
+        .q-card__tag--intention { color: #6d46d6; }
+    }
+}
